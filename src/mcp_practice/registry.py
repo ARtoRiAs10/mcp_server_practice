@@ -13,14 +13,20 @@ from .tools import TOOLS, call_tool
 from .tools_extra import EXTRA_TOOLS, call_extra
 
 
+def _bind(fn, name):
+    def handler(args):
+        return fn(name, args)
+    return handler
+
+
 class ToolRegistry:
     def __init__(self):
         self.schemas = {t["name"]: t for t in TOOLS + EXTRA_TOOLS}
         self.handlers = {}
-        for t in TOOLS:
-            self.handlers[t["name"]] = (lambda n: (lambda a: call_tool(n, a)))(t["name"])
-        for t in EXTRA_TOOLS:
-            self.handlers[t["name"]] = (lambda n: (lambda a: call_extra(n, a)))(t["name"])
+        for tool in TOOLS:
+            self.handlers[tool["name"]] = _bind(call_tool, tool["name"])
+        for tool in EXTRA_TOOLS:
+            self.handlers[tool["name"]] = _bind(call_extra, tool["name"])
         self.load_plugins()
 
     def add_tool(self, schema: dict, handler):

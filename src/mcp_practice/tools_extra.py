@@ -1,4 +1,5 @@
 """More tool variants for practice: hashing, encodings, ids, text transforms, CSV stats.
+import binascii
 Same contract as tools.py: pure functions, validated args, no I/O, no shell."""
 import base64
 import csv
@@ -52,7 +53,7 @@ def call_extra(name: str, args: dict):
         if mode == "encode": return {"result": base64.b64encode(text.encode()).decode()}
         if mode == "decode":
             try: return {"result": base64.b64decode(text, validate=True).decode()}
-            except Exception as e: raise ValueError(f"invalid base64: {e}")
+            except (binascii.Error, UnicodeDecodeError, ValueError) as e: raise ValueError(f"invalid base64: {e}")
         raise ValueError("mode must be encode|decode")
     if name == "json_pretty":
         text = _req_str(args, "text")
