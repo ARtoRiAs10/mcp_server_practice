@@ -15,7 +15,9 @@ def test_initialize_handshake():
 def test_tools_list_and_call():
     s = _srv()
     tools = _call(s, "tools/list")["result"]["tools"]
-    assert {t["name"] for t in tools} == {"calculator", "text_stats", "now", "unit_convert"}
+    names = {t["name"] for t in tools}
+    assert {"calculator", "text_stats", "now", "unit_convert"} <= names  # originals still present
+    assert len(names) >= 12  # + variants (hash/base64/json/case/wordfreq/uuid/date/csv) + plugin greet
     out = _call(s, "tools/call", {"name": "calculator", "arguments": {"expression": "6*7"}})
     assert not out["result"]["isError"] and "42" in out["result"]["content"][0]["text"]
 

@@ -2,12 +2,11 @@
 
 Reproduce: `PYTHONPATH=src python benchmarks/bench.py` (in-process dispatch; stdio/IPC overhead excluded and stated).
 
-| Operation | Calls | Total | Per call |
+| Operation | Calls | Before (4 tools) | After (13 tools incl. plugin) |
 |---|---|---|---|
-| `tools/list` | 5,000 | 0.003 s | **0.5 µs** |
-| `tools/call` (calculator) | 5,000 | 0.087 s | **17.4 µs** |
+| `tools/list` | 5,000 | 0.5 µs/call | **2.2 µs/call** (list grew 4 → 13 tools; still negligible) |
+| `tools/call` calculator | 5,000 | 17.4 µs/call | **15.7 µs/call** |
 
-Interpretation: protocol dispatch is negligible next to process/IPC and tool work; the
-calculator's AST-whitelist evaluation dominates the 17.4 µs. Before (template README
-only): no server, no measurable protocol behaviour — this bench is new.
-End-to-end stdio round trip is covered by `tests/integration/test_stdio_e2e.py` (correctness, not timed here to avoid flaky CI numbers).
+Interpretation: dispatch stays negligible next to process/IPC and tool work at both
+sizes; the calculator's AST-whitelist evaluation dominates. HTTP-variant and stdio
+round trips are correctness-tested, not micro-timed (container jitter would mislead).

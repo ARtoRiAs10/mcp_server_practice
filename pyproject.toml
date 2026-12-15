@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-practice"
-version = "1.0.0"
+version = "1.1.0"
 description = "Hand-written MCP server over stdio (JSON-RPC 2.0): calculator, text_stats, now, unit_convert"
 requires-python = ">=3.11"
 dependencies = []

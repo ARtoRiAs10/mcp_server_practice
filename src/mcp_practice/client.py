@@ -26,6 +26,8 @@ class McpClient:
         return r["result"]
 
     def list_tools(self): return self.request("tools/list")["result"]["tools"]
+    def read_resource(self, uri): return self.request("resources/read", {"uri": uri})["result"]
+    def get_prompt(self, name, arguments=None): return self.request("prompts/get", {"name": name, "arguments": arguments or {}})["result"]
     def call(self, name, arguments): return self.request("tools/call", {"name": name, "arguments": arguments})["result"]
     def close(self):
         self.proc.stdin.close(); self.proc.wait(timeout=5)

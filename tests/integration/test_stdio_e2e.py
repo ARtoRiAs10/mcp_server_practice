@@ -9,7 +9,7 @@ def test_stdio_round_trip():
     try:
         info = c.initialize()
         assert info["serverInfo"]["name"] == "mcp-practice"
-        assert len(c.list_tools()) == 4
+        assert len(c.list_tools()) >= 12
         r = c.call("text_stats", {"text": "one two three"})
         assert '"words": 3' in r["content"][0]["text"]
     finally:
