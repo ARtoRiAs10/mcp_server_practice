@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-practice"
+version = "1.0.0"
+description = "Hand-written MCP server over stdio (JSON-RPC 2.0): calculator, text_stats, now, unit_convert"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+mcp-practice-server = "mcp_practice.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+[tool.pytest.ini_options]
+testpaths = ["tests"]

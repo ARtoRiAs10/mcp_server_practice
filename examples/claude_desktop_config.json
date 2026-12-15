@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mcp-practice": {
+      "command": "python",
+      "args": ["-m", "mcp_practice.server"],
+      "env": {"PYTHONPATH": "/absolute/path/to/mcp_server_practice/src"}
+    }
+  }
+}
