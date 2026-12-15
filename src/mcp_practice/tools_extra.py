@@ -1,7 +1,7 @@
 """More tool variants for practice: hashing, encodings, ids, text transforms, CSV stats.
-import binascii
 Same contract as tools.py: pure functions, validated args, no I/O, no shell."""
 import base64
+import binascii
 import csv
 import hashlib
 import io
