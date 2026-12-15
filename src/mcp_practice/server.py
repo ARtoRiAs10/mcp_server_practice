@@ -49,7 +49,7 @@ class McpServer:
                 if is_notification:
                     return None
                 return self._err(mid, -32601, f"Method not found: {method!r}")
-        except Exception as e:  # never crash the server loop on one bad message
+        except Exception as e:  # noqa: BLE001 - a JSON-RPC server must not die on one bad message; error becomes -32603
             if is_notification:
                 return None
             return self._err(mid, -32603, f"Internal error: {e}")
